@@ -19,7 +19,7 @@ end
 %% plot 0..79 and verify period 40
 n = 0:79;
 figure; stem(n,x(n),'filled'); grid on; hold on;
-xline(40,'r--','n = 40'); xlabel('n'); ylabel('x[n]'); title('X[n], 0 \leq n \leq 79');
+xline(40,'r--','n = 40'); xlabel('n'); ylabel('x[n]'); title('x[n], 0 \leq n \leq 79');
 exportgraphics(gcf,fullfile('figures','periodic_signal.png'),'Resolution',200);
 figure; stem(0:39,x(0:39),'filled'); hold on; plot(0:39,x(40:79),'ro');
 grid on; xlabel('n'); ylabel('x[n]'); legend('x[n], 0..39','x[n+40]'); title('First and second period overlap');
@@ -36,9 +36,9 @@ nv = -3:3; v = [1 3 2 -1 0 4 1];
 ve = (v + fliplr(v))/2;  vo = (v - fliplr(v))/2;
 disp(table(nv.', v.', ve.', vo.', 'VariableNames', {'n','v','ve','vo'}));
 figure;
-subplot(2,2,1); stem(nv,v,'filled');  grid on; xlabel('n'); ylabel('v[n]');  title('V[n]');
+subplot(2,2,1); stem(nv,v,'filled');  grid on; xlabel('n'); ylabel('v[n]');  title('v[n]');
 subplot(2,2,2); stem(nv,ve,'filled'); grid on; xlabel('n'); ylabel('v_e[n]'); title('Even part v_e[n]');
 subplot(2,2,3); stem(nv,vo,'filled'); grid on; xlabel('n'); ylabel('v_o[n]'); title('Odd part v_o[n]');
-subplot(2,2,4); stem(nv,ve+vo,'filled'); grid on; xlabel('n'); ylabel('v_e+v_o'); title('V_e[n] + v_o[n]');
+subplot(2,2,4); stem(nv,ve+vo,'filled'); grid on; xlabel('n'); ylabel('v_e+v_o'); title('v_e[n] + v_o[n]');
 exportgraphics(gcf,fullfile('figures','even_odd_parts.png'),'Resolution',200);
 fprintf('max|v - (ve+vo)| = %g\n', max(abs(v-(ve+vo))));

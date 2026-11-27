@@ -13,7 +13,7 @@ n = 0:12;
 h = filter(b,a,double(n==0));
 disp(table(n.', h.', 'VariableNames', {'n','h'}));
 figure; stem(n,h,'filled'); grid on;
-xlabel('n'); ylabel('h[n]'); title('İmpulse response h[n], 0 \leq n \leq 12');
+xlabel('n'); ylabel('h[n]'); title('Impulse response h[n], 0 \leq n \leq 12');
 exportgraphics(gcf,fullfile('figures','impulse_response.png'),'Resolution',200);
 
 %% frequency response H(e^{jw}) = (1 + e^{-j2w}) / (1 - 1.2e^{-jw} + 0.72e^{-j2w})
